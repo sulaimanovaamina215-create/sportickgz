@@ -2,6 +2,7 @@ import './globals.css';
 import type { Metadata, Viewport } from 'next';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { CartProvider } from '@/context/CartContext';
+import { WishlistProvider } from '@/context/WishlistContext';
 import { organizationJsonLd, siteUrl } from '@/lib/seo';
 
 export const metadata: Metadata = {
@@ -68,7 +69,9 @@ export default function RootLayout({
                 />
                 <LanguageProvider>
                     <CartProvider>
-                        {children}
+                        <WishlistProvider>
+                            {children}
+                        </WishlistProvider>
                     </CartProvider>
                 </LanguageProvider>
             </body>

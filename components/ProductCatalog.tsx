@@ -8,7 +8,9 @@ import { catalogKY, type CatalogProduct } from "@/data/catalogKY";
 import { formatPrice } from "@/lib/currency";
 import { buildIndex, buildSuggestions, highlightParts, searchProducts, suggestCorrection } from "@/lib/search";
 import DemNetworkBackground from "@/components/DemNetworkBackground";
-import ProductZoomModal, { type ZoomAnchor } from "@/components/ProductZoomModal";
+import AdidasProductCard from "@/components/AdidasProductCard";
+import { shopCopy } from "@/lib/shopCopy";
+import { collapseColorways } from "@/lib/productView";
 
 type Translation = {
     addToCart: string;
@@ -84,94 +86,6 @@ const FORMA_CATEGORIES = new Set(["Формалар", "Формы", "Uniforms"])
 const BAG_CATEGORIES = new Set(["Сумка", "Bag"]);
 const RAINCOAT_CATEGORIES = new Set(["Шамал өткөрбөс күрмө", "Ветровка", "Windbreaker"]);
 const SCROLL_CATEGORIES = new Set([...FORMA_CATEGORIES, ...BAG_CATEGORIES, ...RAINCOAT_CATEGORIES]);
-
-const ProductCard = ({ item, onAdd, isAdded, buttonText, inCartText, lang }: any) => {
-    const [selectedSize, setSelectedSize] = useState(item.sizes && item.sizes.length > 0 ? item.sizes[0] : null);
-    const [zoomOpen, setZoomOpen] = useState(false);
-    const [zoomAnchor, setZoomAnchor] = useState<ZoomAnchor | null>(null);
-    const photoRef = useRef<HTMLDivElement>(null);
-
-    // Ушул товардын учурда тандалган размери себетте бар же жок экенин текшеребиз
-    const cardKey = `${item.id}-${selectedSize || 'nosize'}`;
-    const itemIsAdded = isAdded(cardKey);
-
-    const openZoom = () => {
-        const rect = photoRef.current?.getBoundingClientRect();
-        if (rect) {
-            setZoomAnchor({
-                top: rect.top,
-                left: rect.left,
-                width: rect.width,
-                height: rect.height,
-            });
-        } else {
-            setZoomAnchor(null);
-        }
-        setZoomOpen(true);
-    };
-
-    return (
-        <>
-        <div className="group flex flex-col justify-between border border-gray-100 p-3 rounded-xl shadow-lg bg-white h-full">
-            <div>
-                <div
-                    ref={photoRef}
-                    className="relative aspect-[3/4] overflow-hidden rounded-lg mb-3 bg-gray-100 cursor-zoom-in"
-                    onClick={openZoom}
-                >
-                    <Image src={item.photo} fill sizes="180px" alt={item.title || "product"} className="object-contain" />
-                </div>
-                <h4 className="text-sm font-medium text-gray-800 line-clamp-2 min-h-[40px] mb-2">{item.title}</h4>
-
-                {/* РАЗМЕРЛЕР */}
-                {item.sizes && item.sizes.length > 0 && (
-                    <div className="mb-2">
-                        <div className="flex flex-wrap gap-1">
-                            {item.sizes.map((size: string, idx: number) => (
-                                <button
-                                    key={idx}
-                                    type="button"
-                                    onClick={() => setSelectedSize(size)}
-                                    className={`px-2 py-0.5 text-xs font-bold rounded border transition-all ${
-                                        selectedSize === size
-                                            ? "bg-blue-600 text-white border-blue-600 shadow"
-                                            : "bg-gray-100 text-gray-700 border-gray-300 hover:bg-gray-200"
-                                    }`}
-                                >
-                                    {size}
-                                </button>
-                            ))}
-                        </div>
-                    </div>
-                )}
-            </div>
-
-            <div className="flex items-center justify-between mt-auto pt-3 border-t border-gray-100">
-                <span className="text-xs font-bold text-blue-600 leading-tight">{formatPrice(item.price, lang, "")}</span>
-                <button
-                    onClick={() => onAdd({ ...item, selectedSize })}
-                    className={`px-2.5 py-1 rounded-lg text-white text-[11px] font-bold transition-all ${
-                        itemIsAdded ? "bg-green-600 hover:bg-green-700" : "bg-gray-900 hover:bg-gray-800"
-                    }`}
-                >
-                    {itemIsAdded ? inCartText : buttonText}
-                </button>
-            </div>
-        </div>
-
-        <ProductZoomModal
-            open={zoomOpen}
-            src={item.photo}
-            alt={item.title || "product"}
-            anchor={zoomAnchor}
-            onClose={() => {
-                setZoomOpen(false);
-                setZoomAnchor(null);
-            }}
-        />
-        </>
-    );
-};
 
 const ProductCatalog = () => {
     const { lang } = useLanguage();
@@ -281,7 +195,19 @@ const ProductCatalog = () => {
         return !!addedStates[cardKey];
     };
 
+    const scrollRow = (key: string, direction: number) => {
+        const row = rowRefs.current[key];
+        if (!row) return;
+        const card = row.firstElementChild as HTMLElement | null;
+        const gap = parseFloat(window.getComputedStyle(row).columnGap || "12") || 12;
+        const amount = card ? card.getBoundingClientRect().width + gap : 260;
+        row.scrollBy({ left: direction * amount, behavior: "smooth" });
+    };
+
     const categories: string[] = Array.from(new Set(products.map((p: any) => p.category).filter(Boolean)));
+
+    const arrowClass =
+        "flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0a192f] text-white shadow-[0_8px_22px_rgba(10,25,47,0.4)] ring-2 ring-red-600 transition hover:scale-110 hover:bg-red-600 active:scale-95";
 
     return (
         <section className="relative min-h-screen bg-white">
@@ -407,10 +333,10 @@ const ProductCatalog = () => {
                 </div>
             </div>
 
-            <div className="relative z-10 max-w-7xl mx-auto px-4 py-12 bg-white">
+            <div className="relative z-10 mx-auto max-w-7xl bg-white px-0 py-8 sm:px-4 sm:py-12">
                 {isSearching ? (
                     <div>
-                        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+                        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2 px-4 sm:px-0">
                             <h3 className="text-xl font-bold text-gray-900">{t.searchResults}</h3>
                             {filteredProducts.length > 0 && (
                                 <span className="text-sm text-gray-500">{t.found(filteredProducts.length)}</span>
@@ -420,20 +346,21 @@ const ProductCatalog = () => {
                         {filteredProducts.length > 0 ? (
                             groupedResults.map((group) => (
                                 <div key={group.category} className="mb-12">
-                                    <div className="mb-4 flex items-baseline gap-2">
+                                    <div className="mb-4 flex items-baseline gap-2 px-4 sm:px-0">
                                         <h4 className="text-base font-bold text-gray-900">{group.category}</h4>
                                         <span className="text-xs text-gray-400">{group.items.length}</span>
                                     </div>
-                                    <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                                        {group.items.map((item) => (
-                                            <ProductCard
+                                    <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-px bg-white">
+                                        {collapseColorways(group.items).map((item) => (
+                                            <AdidasProductCard
                                                 key={item.id}
                                                 item={item}
+                                                allItems={item.colorVariants || group.items}
                                                 onAdd={handleAddToCart}
                                                 isAdded={checkIsAdded}
-                                                buttonText={t.addToCart}
-                                                inCartText={t.inCart}
                                                 lang={currentLang}
+                                                copy={shopCopy[currentLang] || shopCopy.ru}
+                                                line={item.line}
                                             />
                                         ))}
                                     </div>
@@ -477,70 +404,64 @@ const ProductCatalog = () => {
                     categories.map((cat: string) => {
                         const isScrollRow = SCROLL_CATEGORIES.has(cat);
                         const catItems = products.filter((p: any) => p.category === cat);
+                        const visible = collapseColorways(catItems);
 
-                        if (isScrollRow) {
-                            return (
-                                <div key={cat} className="mb-16 relative">
-                                    <div className="flex items-center justify-between mb-6">
-                                        <h3 className="text-xl font-bold text-gray-900">{cat}</h3>
-                                        <div className="flex items-center gap-2">
+                        return (
+                            <div key={cat} className="relative mb-16">
+                                <div className="mb-4 flex items-center justify-between gap-3 px-4 sm:mb-6 sm:px-0">
+                                    <h3 className="text-xl font-bold text-gray-900">{cat}</h3>
+                                    {visible.length > 1 && (
+                                        <div className={`flex items-center gap-2 ${isScrollRow ? "" : "md:hidden"}`}>
                                             <button
                                                 type="button"
-                                                onClick={() => rowRefs.current[cat]?.scrollBy({ left: -280, behavior: "smooth" })}
-                                                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0a192f] text-white shadow-[0_8px_22px_rgba(10,25,47,0.4)] ring-2 ring-red-600 transition hover:scale-110 hover:bg-red-600"
+                                                onClick={() => scrollRow(cat, -1)}
+                                                className={arrowClass}
                                                 aria-label="Previous"
                                             >
                                                 <ChevronLeft size={20} />
                                             </button>
                                             <button
                                                 type="button"
-                                                onClick={() => rowRefs.current[cat]?.scrollBy({ left: 280, behavior: "smooth" })}
-                                                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0a192f] text-white shadow-[0_8px_22px_rgba(10,25,47,0.4)] ring-2 ring-red-600 transition hover:scale-110 hover:bg-red-600"
+                                                onClick={() => scrollRow(cat, 1)}
+                                                className={arrowClass}
                                                 aria-label="Next"
                                             >
                                                 <ChevronRight size={20} />
                                             </button>
                                         </div>
-                                    </div>
-                                    <div
-                                        ref={(el) => { rowRefs.current[cat] = el; }}
-                                        className="flex gap-4 overflow-x-auto scroll-smooth pb-2 snap-x snap-mandatory"
-                                        style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-                                    >
-                                        {catItems.map((item: any) => (
-                                            <div key={item.id} className="min-w-[180px] max-w-[180px] flex-shrink-0 snap-start">
-                                                <ProductCard
-                                                    item={item}
-                                                    onAdd={handleAddToCart}
-                                                    isAdded={checkIsAdded}
-                                                    buttonText={t.addToCart}
-                                                    inCartText={t.inCart}
-                                                    lang={currentLang}
-                                                />
-                                            </div>
-                                        ))}
-                                    </div>
+                                    )}
                                 </div>
-                            );
-                        }
-
-                        return (
-                        <div key={cat} className="mb-16 relative">
-                            <h3 className="text-xl font-bold text-gray-900 mb-6">{cat}</h3>
-                            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                                {catItems.map((item: any) => (
-                                    <ProductCard
-                                        key={item.id}
-                                        item={item}
-                                        onAdd={handleAddToCart}
-                                        isAdded={checkIsAdded}
-                                        buttonText={t.addToCart}
-                                        inCartText={t.inCart}
-                                        lang={currentLang}
-                                    />
-                                ))}
+                                <div
+                                    ref={(el) => { rowRefs.current[cat] = el; }}
+                                    className={
+                                        isScrollRow
+                                            ? "flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-4 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] sm:px-0 md:gap-4 [&::-webkit-scrollbar]:hidden"
+                                            : "flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-4 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] sm:px-0 md:grid md:grid-cols-4 md:gap-px md:overflow-visible md:pb-0 lg:grid-cols-6 [&::-webkit-scrollbar]:hidden"
+                                    }
+                                >
+                                    {visible.map((item: any) => (
+                                        <div
+                                            key={item.id}
+                                            className={
+                                                isScrollRow
+                                                    ? "w-[78%] max-w-[280px] shrink-0 snap-start sm:w-[220px] sm:min-w-[220px] sm:max-w-[220px]"
+                                                    : "w-[78%] max-w-[280px] shrink-0 snap-start md:h-full md:w-auto md:max-w-none md:min-w-0 md:shrink"
+                                            }
+                                        >
+                                            <AdidasProductCard
+                                                item={item}
+                                                allItems={item.colorVariants || catItems}
+                                                onAdd={handleAddToCart}
+                                                isAdded={checkIsAdded}
+                                                lang={currentLang}
+                                                copy={shopCopy[currentLang] || shopCopy.ru}
+                                                line={item.line}
+                                                compact={isScrollRow}
+                                            />
+                                        </div>
+                                    ))}
+                                </div>
                             </div>
-                        </div>
                         );
                     })
                 )}

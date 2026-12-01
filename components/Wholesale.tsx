@@ -1,6 +1,5 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import React, { useEffect, useState } from "react";
 import { useCart } from "@/context/CartContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { catalogData } from "@/data/catalogData";
@@ -8,9 +7,10 @@ import { shoesData } from "@/data/shoesData";
 import { fitnessData } from "@/data/fitnessData";
 import { fudbolAccessories } from "@/data/fudbolAccessories";
 import { extraCatalog } from "@/data/extraCatalog";
-import { formatPrice } from "@/lib/currency";
-import ProductZoomModal, { type ZoomAnchor } from "@/components/ProductZoomModal";
 import ClubKitPromo from "@/components/ClubKitPromo";
+import AdidasProductCard from "@/components/AdidasProductCard";
+import { collapseColorways } from "@/lib/productView";
+import { shopCopy } from "@/lib/shopCopy";
 
 const translations: any = {
     ky: {
@@ -131,9 +131,6 @@ const translations: any = {
         subMix: "Mix"
     }
 };
-
-const formatCatalogPrice = (price: unknown, t: { priceOnRequest: string }, lang: string) =>
-    formatPrice(price, lang, t.priceOnRequest);
 
 const WholesalePage = () => {
     const { lang } = useLanguage();
@@ -267,6 +264,10 @@ const WholesalePage = () => {
     };
 
     const products = attachGalleryHover([...baseProducts, ...formattedShoes, ...currentFitnessData, ...formattedAccessories, ...currentExtraData]);
+    const sectionProducts = products.filter(
+        (p: any) => p.category === activeCategory && p.subCategory === activeSubCategory,
+    );
+    const visibleProducts = collapseColorways(sectionProducts);
 
     const handleCategoryClick = (cat: string) => {
         if (activeCategory === cat) {
@@ -376,23 +377,24 @@ const WholesalePage = () => {
                             <ClubKitPromo lang={currentLang as "ky" | "ru" | "en"} />
                         )}
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6 w-full">
-                            {products.filter((p: any) => p.category === activeCategory && p.subCategory === activeSubCategory).length > 0 ? (
-                                products
-                                    .filter((p: any) => p.category === activeCategory && p.subCategory === activeSubCategory)
-                                    .map((item: any) => {
-                                        const isItemInCart = cart.some((c: any) => c.id === item.id);
-                                        return (
-                                            <WholesaleCard
-                                                key={item.id}
-                                                item={item}
-                                                onAdd={addToCart}
-                                                isAdded={isItemInCart}
-                                                t={t}
-                                                lang={currentLang}
-                                            />
-                                        );
-                                    })
+                        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-px w-full">
+                            {visibleProducts.length > 0 ? (
+                                visibleProducts.map((item: any) => (
+                                    <AdidasProductCard
+                                        key={item.id}
+                                        item={item}
+                                        allItems={item.colorVariants || sectionProducts}
+                                        onAdd={addToCart}
+                                        isAdded={(key) =>
+                                            cart.some(
+                                                (c: any) => `${c.id}-${c.selectedSize || "nosize"}` === key,
+                                            )
+                                        }
+                                        lang={currentLang}
+                                        copy={shopCopy[currentLang] || shopCopy.ru}
+                                        line={item.subCategory}
+                                    />
+                                ))
                             ) : (
                                 <div className="col-span-full py-12 text-center text-slate-500 font-semibold text-lg">
                                     {t.emptyCategory}
@@ -403,174 +405,6 @@ const WholesalePage = () => {
                 )}
             </div>
         </section>
-    );
-};
-
-const WholesaleCard = ({ item, onAdd, isAdded, t, lang }: any) => {
-    const gallery: string[] =
-        Array.isArray(item.gallery) && item.gallery.length > 1 ? item.gallery : [];
-    const hasGallery = gallery.length > 1;
-    const hasHover = !hasGallery && item.hoverPhoto && item.hoverPhoto !== item.photo;
-    const showSides = Boolean(item.photoSides) && !hasHover && !hasGallery;
-    const showFullPhoto =
-        item.category === "Бокс, ММА, Борьба" &&
-        item.subCategory === "ММА Перчатки" &&
-        !hasHover &&
-        !hasGallery;
-    const photoRef = useRef<HTMLDivElement>(null);
-    const [isHovered, setIsHovered] = useState(false);
-    const [modalOpen, setModalOpen] = useState(false);
-    const [zoomAnchor, setZoomAnchor] = useState<ZoomAnchor | null>(null);
-    const [galleryIndex, setGalleryIndex] = useState(0);
-    const [selectedSize, setSelectedSize] = useState(item.sizes && item.sizes.length > 0 ? item.sizes[0] : null);
-
-    const activePrice =
-        selectedSize && item.priceBySize && item.priceBySize[selectedSize]
-            ? item.priceBySize[selectedSize]
-            : item.price;
-
-    const cardSrc = isHovered && hasHover ? item.hoverPhoto : item.photo;
-    const zoomSrc = hasGallery ? gallery[galleryIndex] : hasHover ? cardSrc : item.photo;
-    const imageClass = `${item.photoFit === "contain" ? "object-contain p-2" : "object-cover"} transition-all duration-300`;
-    const sidePos = (hovered: boolean) =>
-        hovered ? "object-[82%_48%] scale-[1.12]" : "object-[18%_48%] scale-[1.08]";
-
-    const openModal = () => {
-        const rect = photoRef.current?.getBoundingClientRect();
-        if (rect) {
-            setZoomAnchor({
-                top: rect.top,
-                left: rect.left,
-                width: rect.width,
-                height: rect.height,
-            });
-        } else {
-            setZoomAnchor(null);
-        }
-        setGalleryIndex(0);
-        setModalOpen(true);
-    };
-
-    const closeModal = () => {
-        setModalOpen(false);
-        setGalleryIndex(0);
-        setZoomAnchor(null);
-    };
-
-    const stepGallery = (dir: 1 | -1) => {
-        if (!hasGallery) return;
-        setGalleryIndex((i) => (i + dir + gallery.length) % gallery.length);
-    };
-
-    return (
-        <>
-        <div
-            className="group flex flex-col justify-between border border-white p-3 pb-4 rounded-2xl transition-all hover:shadow-[0_4px_20px_rgba(0,0,0,0.1)] bg-white hover:-translate-y-1 duration-300 w-full"
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-        >
-            <div>
-                {showFullPhoto ? (
-                <div
-                    ref={photoRef}
-                    className="relative mb-3 w-full cursor-zoom-in overflow-hidden rounded-xl border border-slate-200 bg-white"
-                    style={{ height: 220 }}
-                    onClick={openModal}
-                >
-                    <Image
-                        src={item.photo}
-                        fill
-                        alt={item.title || "Product"}
-                        className="object-contain p-1"
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                    />
-                </div>
-                ) : (
-                <div
-                    ref={photoRef}
-                    className="relative mb-3 aspect-[3/4] w-full cursor-zoom-in overflow-hidden rounded-xl border border-slate-200 bg-slate-100"
-                    onClick={openModal}
-                >
-                    {showSides ? (
-                    <Image
-                        src={item.photo}
-                        fill
-                        alt={item.title || "Product"}
-                        className={`object-cover transition-all duration-500 ease-out ${sidePos(isHovered)}`}
-                        sizes="(max-width: 768px) 100vw, 20vw"
-                    />
-                    ) : hasHover ? (
-                    <Image
-                        src={cardSrc}
-                        fill
-                        alt={item.title || "Product"}
-                        className={imageClass}
-                        sizes="(max-width: 768px) 100vw, 20vw"
-                    />
-                    ) : (
-                    <Image
-                        src={item.photo}
-                        fill
-                        alt={item.title || "Product"}
-                        className={`${imageClass} object-center`}
-                        sizes="(max-width: 768px) 100vw, 20vw"
-                    />
-                    )}
-                </div>
-                )}
-
-                <h4 className="text-sm font-semibold text-slate-900 line-clamp-2 min-h-[40px] mb-2">{item.title}</h4>
-
-                {/* РАЗМЕРЛЕРДИ ЧЫГАРУУ ЖЕРИ */}
-                {item.sizes && item.sizes.length > 0 && (
-                    <div className="mb-2">
-                        <div className="flex flex-wrap gap-1">
-                            {item.sizes.map((size: string, idx: number) => (
-                                <button
-                                    key={idx}
-                                    type="button"
-                                    onClick={() => setSelectedSize(size)}
-                                    className={`px-2 py-0.5 text-xs font-bold rounded border transition-all ${
-                                        selectedSize === size
-                                            ? "bg-cyan-600 text-white border-cyan-600 shadow"
-                                            : "bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200"
-                                    }`}
-                                >
-                                    {size}
-                                </button>
-                            ))}
-                        </div>
-                    </div>
-                )}
-
-                <span className="text-xl font-black text-blue-700 block mb-3 tracking-tight">{formatCatalogPrice(activePrice, t, lang)}</span>
-            </div>
-
-            <button
-                onClick={() => onAdd({ ...item, price: activePrice, selectedSize })}
-                disabled={isAdded}
-                style={{ backgroundColor: isAdded ? '#059669' : '#030712', color: '#ffffff' }}
-                className={`w-full py-2.5 rounded-xl text-sm font-bold border transition-all ${
-                    isAdded
-                        ? "border-emerald-600 cursor-default"
-                        : "border-slate-900 hover:opacity-90 hover:scale-[1.03] active:scale-[0.98] shadow-lg"
-                }`}
-            >
-                {isAdded ? t.inCart : t.addToCart}
-            </button>
-        </div>
-
-        <ProductZoomModal
-            open={modalOpen}
-            src={zoomSrc}
-            alt={item.title || "Product"}
-            anchor={zoomAnchor}
-            onClose={closeModal}
-            gallery={hasGallery ? gallery : undefined}
-            galleryIndex={galleryIndex}
-            onGalleryStep={hasGallery ? stepGallery : undefined}
-        />
-        </>
     );
 };
 
