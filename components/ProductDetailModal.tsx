@@ -165,8 +165,8 @@ export default function ProductDetailModal({
                     <X size={18} />
                 </button>
 
-                <div className="grid min-h-0 flex-1 grid-cols-1 overflow-y-auto lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)] lg:overflow-hidden">
-                    <div className="flex min-h-0 flex-col bg-[#eceff1] lg:overflow-y-auto">
+                <div className="flex min-h-0 w-full flex-1 flex-col overflow-y-auto lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)] lg:overflow-hidden">
+                    <div className="flex w-full shrink-0 flex-col bg-[#eceff1] lg:min-h-0 lg:shrink lg:overflow-y-auto">
                         <div
                             className="relative flex aspect-square w-full items-center justify-center lg:aspect-auto lg:min-h-[420px] lg:flex-1 lg:p-10"
                             onTouchStart={(e) => {
@@ -246,7 +246,7 @@ export default function ProductDetailModal({
                                 <p className="mb-3 text-sm text-slate-700">
                                     {copy.availableColors}: <span className="font-semibold">{colorList.length}</span>
                                 </p>
-                                <div className="flex flex-wrap gap-2">
+                                <div className="flex gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible">
                                     {colorList.map((variant, index) => {
                                         const selected = String(variant.id) === String(active.id);
                                         return (
@@ -254,7 +254,7 @@ export default function ProductDetailModal({
                                                 key={variant.id}
                                                 type="button"
                                                 onClick={() => pickVariant(variant)}
-                                                className={`relative h-16 w-16 overflow-hidden border ${
+                                                className={`relative h-16 w-16 shrink-0 overflow-hidden border ${
                                                     selected ? "border-black" : "border-slate-200"
                                                 }`}
                                                 title={variantColorName(variant, index, lang)}
@@ -279,7 +279,7 @@ export default function ProductDetailModal({
                         )}
                     </div>
 
-                    <div className="flex min-h-0 flex-col bg-white px-4 pb-28 pt-5 text-[#123a5f] sm:px-8 sm:py-8 lg:overflow-y-auto lg:pb-8">
+                    <div className="flex w-full shrink-0 flex-col bg-white px-4 pb-28 pt-5 text-[#123a5f] sm:px-8 sm:py-8 lg:min-h-0 lg:shrink lg:overflow-y-auto lg:pb-8">
                         {(line || active.category) && (
                             <p className="text-sm text-[#123a5f]">{line || active.category}</p>
                         )}
