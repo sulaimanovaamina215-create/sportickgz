@@ -85,7 +85,8 @@ const Highlighted = ({ text, query }: { text: string; query: string }) => (
 const FORMA_CATEGORIES = new Set(["Формалар", "Формы", "Uniforms"]);
 const BAG_CATEGORIES = new Set(["Сумка", "Bag"]);
 const RAINCOAT_CATEGORIES = new Set(["Шамал өткөрбөс күрмө", "Ветровка", "Windbreaker"]);
-const SCROLL_CATEGORIES = new Set([...FORMA_CATEGORIES, ...BAG_CATEGORIES, ...RAINCOAT_CATEGORIES]);
+const TRACKSUIT_CATEGORIES = new Set(["Стилдүү спорттук костюм", "Стильный спортивный костюм", "Stylish sports suit"]);
+const SCROLL_CATEGORIES = new Set([...FORMA_CATEGORIES, ...BAG_CATEGORIES, ...RAINCOAT_CATEGORIES, ...TRACKSUIT_CATEGORIES]);
 
 const ProductCatalog = () => {
     const { lang } = useLanguage();

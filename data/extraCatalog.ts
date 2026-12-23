@@ -979,6 +979,583 @@ const fitnessGrushaProducts = (startId: number, lang: Lang) =>
         };
     });
 
+const sporticBoxingBagItems: {
+    n: string;
+    price: string;
+    height: string;
+    weight: string;
+    color: Record<Lang, string>;
+    desc: Record<Lang, string>;
+}[] = [
+    {
+        n: "01",
+        price: "250",
+        height: "44",
+        weight: "3",
+        color: { ky: "кара", ru: "чёрный", en: "black" },
+        desc: {
+            ky: "Илгич цилиндр мүшөк. Жогорку кырында кызыл тилке жана кара корпуста жашыл жазуу бар.",
+            ru: "Подвесной цилиндрический мешок. Красная полоска у верхнего края и зелёная надпись на чёрном корпусе.",
+            en: "Hanging cylindrical bag. A red stripe at the top edge and a green wordmark on the black body.",
+        },
+    },
+    {
+        n: "02",
+        price: "500",
+        height: "54",
+        weight: "7",
+        color: { ky: "боз", ru: "серый", en: "grey" },
+        desc: {
+            ky: "Илгич цилиндр мүшөк. Кочкул көк кыр жана боз фондо кызгылт сары жазуу.",
+            ru: "Подвесной цилиндрический мешок. Тёмно-синяя окантовка и оранжевая надпись на сером фоне.",
+            en: "Hanging cylindrical bag. Dark-blue trim and an orange wordmark on a grey background.",
+        },
+    },
+    {
+        n: "03",
+        price: "500",
+        height: "54",
+        weight: "7",
+        color: { ky: "кызыл", ru: "красный", en: "red" },
+        desc: {
+            ky: "Илгич цилиндр мүшөк. Жогорку тигиштин астында ичке көк тилке жана сары логотип.",
+            ru: "Подвесной цилиндрический мешок. Узкая синяя полоса под верхним швом и жёлтый логотип.",
+            en: "Hanging cylindrical bag. A narrow blue band under the top seam and a yellow logo.",
+        },
+    },
+    {
+        n: "04",
+        price: "1000",
+        height: "60",
+        weight: "10",
+        color: { ky: "көк", ru: "синий", en: "blue" },
+        desc: {
+            ky: "Илгич цилиндр мүшөк. Кызыл жасалга жана көк корпуста ак логотип.",
+            ru: "Подвесной цилиндрический мешок. Красная отделка и белый логотип на синем корпусе.",
+            en: "Hanging cylindrical bag. Red trim and a white logo on a blue body.",
+        },
+    },
+    {
+        n: "05",
+        price: "1000",
+        height: "60",
+        weight: "10",
+        color: { ky: "кызыл", ru: "красный", en: "red" },
+        desc: {
+            ky: "Илгич цилиндр мүшөк. Жыйнама кырлуу кызыл үстү, көк тилке жана сары логотип.",
+            ru: "Подвесной цилиндрический мешок. Красный верх со сборкой по краю, синяя полоса и жёлтый логотип.",
+            en: "Hanging cylindrical bag. A gathered red top, a blue band and a yellow logo.",
+        },
+    },
+    {
+        n: "06",
+        price: "2000",
+        height: "80",
+        weight: "20",
+        color: { ky: "көк", ru: "синий", en: "blue" },
+        desc: {
+            ky: "Илгич цилиндр мүшөк. Жогорку кырында кара курлар, кызыл жасалга жана сары логотип.",
+            ru: "Подвесной цилиндрический мешок. Чёрные ремни у верхнего края, красная отделка и жёлтый логотип.",
+            en: "Hanging cylindrical bag. Black straps at the top edge, red trim and a yellow logo.",
+        },
+    },
+    {
+        n: "07",
+        price: "3000",
+        height: "100",
+        weight: "33",
+        color: { ky: "кызыл", ru: "красный", en: "red" },
+        desc: {
+            ky: "Илгич цилиндр мүшөк. Бекитмеде кең көк лента жана кызыл фондо сары логотип.",
+            ru: "Подвесной цилиндрический мешок. Широкая синяя лента у крепления и жёлтый логотип на красном фоне.",
+            en: "Hanging cylindrical bag. A wide blue band at the mount and a yellow logo on a red background.",
+        },
+    },
+    {
+        n: "08",
+        price: "4000",
+        height: "120",
+        weight: "45",
+        color: { ky: "кызыл", ru: "красный", en: "red" },
+        desc: {
+            ky: "Илгич цилиндр мүшөк. Үстүндө жана астында көк кыр. Сары логотипдин астында вертикалдуу EVERLAST жазуусу бар.",
+            ru: "Подвесной цилиндрический мешок. Синяя окантовка сверху и снизу. Под жёлтым логотипом расположена вертикальная надпись EVERLAST.",
+            en: "Hanging cylindrical bag. Blue trim at the top and bottom. A vertical EVERLAST wordmark sits under the yellow logo.",
+        },
+    },
+    {
+        n: "09",
+        price: "5000",
+        height: "130",
+        weight: "52",
+        color: { ky: "көк", ru: "синий", en: "blue" },
+        desc: {
+            ky: "Илгич цилиндр мүшөк. Бекитмеде кызыл тилке. Көк фондо сары жылан эмблемасы жана VENUM жазуусу көрүнөт.",
+            ru: "Подвесной цилиндрический мешок. Красная полоса у крепления. На синем фоне выделяются жёлтая эмблема змеи и надпись VENUM.",
+            en: "Hanging cylindrical bag. A red band at the mount. A yellow snake emblem and the VENUM wordmark stand out on the blue background.",
+        },
+    },
+    {
+        n: "10",
+        price: "6500",
+        height: "150",
+        weight: "70",
+        color: { ky: "кызыл", ru: "красный", en: "red" },
+        desc: {
+            ky: "Илгич цилиндр мүшөк. Жогорку кырында кең көк лента. Кызыл корпус боюнда чоң кара EVERLAST жазуусу өтөт.",
+            ru: "Подвесной цилиндрический мешок. Широкая синяя лента у верхнего края. Вдоль красного корпуса проходит крупная чёрная надпись EVERLAST.",
+            en: "Hanging cylindrical bag. A wide blue band at the top edge. A large black EVERLAST wordmark runs along the red body.",
+        },
+    },
+];
+
+const sporticBoxingBagProducts = (startId: number, lang: Lang) =>
+    sporticBoxingBagItems.map((item, index) => {
+        const base = `/catalog/fitnes/grusha/sportic-${item.n}`;
+        const photos = [`${base}-1.jpg`, `${base}-2.jpg`, `${base}-3.jpg`];
+        const priceLabel = item.price.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        const specs = {
+            ky: `Бийиктиги — ${item.height} см. Салмагы — ${item.weight} кг.\n\nБаасы — ${priceLabel} сом.`,
+            ru: `Высота — ${item.height} см. Вес — ${item.weight} кг.\n\nЦена — ${priceLabel} сом.`,
+            en: `Height — ${item.height} cm. Weight — ${item.weight} kg.\n\nPrice — ${priceLabel} som.`,
+        };
+        return {
+            id: startId + index,
+            title: {
+                ky: `Бокс грушасы Sportic KGZ №${item.n}`,
+                ru: `Боксёрский мешок Sportic KGZ №${item.n}`,
+                en: `Sportic KGZ boxing bag No. ${item.n}`,
+            }[lang],
+            price: item.price,
+            sizes: ["Standard"],
+            photo: photos[0],
+            hoverPhoto: photos[1],
+            gallery: photos,
+            category: "Фитнес, Домашний спорт",
+            subCategory: "GYM",
+            group: "sportic-hanging-bags",
+            colorName: item.color[lang],
+            description: `${item.desc[lang]}\n\n${specs[lang]}`,
+            photoFit: "contain" as const,
+            openModal: true,
+            photoSides: true,
+        };
+    });
+
+const sporticBagItems: {
+    code: string;
+    brand: "Nike" | "Mix";
+    price: string;
+    titles: Record<Lang, string>;
+    color: Record<Lang, string>;
+    desc: Record<Lang, string>;
+    details: Record<Lang, string>;
+}[] = [
+    {
+        code: "BP-01",
+        brand: "Nike",
+        price: "2500",
+        titles: {
+            ky: "Nike Elite рюкзагы — кара, көк-кызгылт логотип менен",
+            ru: "Рюкзак Nike Elite — чёрный с сине-розовым логотипом",
+            en: "Nike Elite backpack — black with blue-pink logo",
+        },
+        color: { ky: "кара, көк-кызгылт логотип", ru: "чёрный с сине-розовым логотипом", en: "black with blue-pink logo" },
+        desc: {
+            ky: "Кара фондо градиент логотип жана вертикалдуу ELITE жазуусу көрүнөт. Алдыңкы чөнтөктө молния менен ачкыч жана майда буюмдарды кармоого ыңгайлуу.",
+            ru: "На чёрном фоне выделяются градиентный логотип и вертикальная надпись ELITE. В переднем кармане на молнии удобно держать ключи и другие мелочи.",
+            en: "A gradient logo and a vertical ELITE wordmark stand out on the black background. The zipped front pocket is handy for keys and small items.",
+        },
+        details: {
+            ky: "Алдыңкы чөнтөк молния менен, ачык каптал чөнтөктөр",
+            ru: "Передний карман на молнии, открытые боковые карманы",
+            en: "Zipped front pocket, open side pockets",
+        },
+    },
+    {
+        code: "BP-02",
+        brand: "Nike",
+        price: "1500",
+        titles: {
+            ky: "Nike спорт сумкасы — кара, ак логотип менен",
+            ru: "Спортивная сумка Nike — чёрный с белым логотипом",
+            en: "Nike sports bag — black with white logo",
+        },
+        color: { ky: "кара, ак логотип", ru: "чёрный с белым логотипом", en: "black with white logo" },
+        desc: {
+            ky: "Кең үстүнкү кириши бар спорт сумка. Эки кыска туткадан же ийинге узун кур менен көтөрүүгө болот.",
+            ru: "Спортивная сумка с широким верхним входом. Её можно нести за две короткие ручки или на плече с помощью длинного ремня с накладкой.",
+            en: "A sports bag with a wide top opening. Carry it by the two short handles or on the shoulder with the padded long strap.",
+        },
+        details: {
+            ky: "Эки тутка, ийин кур, молния менен жабылуу",
+            ru: "Две ручки, плечевой ремень с накладкой, застёжка на молнии",
+            en: "Two handles, padded shoulder strap, zip closure",
+        },
+    },
+    {
+        code: "BP-03",
+        brand: "Nike",
+        price: "2500",
+        titles: {
+            ky: "Nike Elite рюкзагы — кызгылт, кызгылт көк принт менен",
+            ru: "Рюкзак Nike Elite — розовый с фиолетовым принтом",
+            en: "Nike Elite backpack — pink with purple print",
+        },
+        color: { ky: "кызгылт, кызгылт көк принт", ru: "розовый с фиолетовым принтом", en: "pink with purple print" },
+        desc: {
+            ky: "Контраст принт алдыңкы чөнтөктө да уланат. Кара жасалга форманы баса белгилейт, ак логотип жаркыраган фондо көрүнөт.",
+            ru: "Контрастный принт продолжается на переднем кармане. Чёрная отделка подчёркивает форму рюкзака, а белый логотип выделяется на ярком фоне.",
+            en: "The contrast print continues onto the front pocket. Black trim picks out the shape, and the white logo stands out on the bright background.",
+        },
+        details: {
+            ky: "Алдыңкы чөнтөк молния менен, каптал чөнтөктөр, кара түп",
+            ru: "Передний карман на молнии, боковые карманы, чёрное основание",
+            en: "Zipped front pocket, side pockets, black base",
+        },
+    },
+    {
+        code: "BP-04",
+        brand: "Nike",
+        price: "2500",
+        titles: {
+            ky: "Nike Elite рюкзагы — кара, сары логотип менен",
+            ru: "Рюкзак Nike Elite — чёрный с жёлтым логотипом",
+            en: "Nike Elite backpack — black with yellow logo",
+        },
+        color: { ky: "кара, сары логотип", ru: "чёрный с жёлтым логотипом", en: "black with yellow logo" },
+        desc: {
+            ky: "Бир түстүү кара рюкзак, сары логотип жана ELITE контур жазуусу менен. Бегуноктогу илмек менен алдыңкы чөнтөктү оңой ачууга болот.",
+            ru: "Однотонный чёрный рюкзак с жёлтым логотипом и контурной надписью ELITE. За петлю на бегунке удобно открывать передний карман.",
+            en: "A solid black backpack with a yellow logo and an outlined ELITE wordmark. The zipper pull loop makes the front pocket easy to open.",
+        },
+        details: {
+            ky: "Каптал чөнтөктөр, алдыңкы чөнтөк, бегунок илмектери",
+            ru: "Боковые карманы, передний карман, петли на бегунках",
+            en: "Side pockets, front pocket, zipper-pull loops",
+        },
+    },
+    {
+        code: "BP-05",
+        brand: "Nike",
+        price: "2500",
+        titles: {
+            ky: "Nike Elite рюкзагы — көгүлтүр, кара жасалга менен",
+            ru: "Рюкзак Nike Elite — бирюзовый с чёрной отделкой",
+            en: "Nike Elite backpack — teal with black trim",
+        },
+        color: { ky: "көгүлтүр, кара жасалга", ru: "бирюзовый с чёрной отделкой", en: "teal with black trim" },
+        desc: {
+            ky: "Көгүлтүр рюкзак контраст түп менен. Капталдарында ачык чөнтөктөр, алдында чоң ELITE жазуусу бар өзүнчө чөнтөк бар.",
+            ru: "Бирюзовый рюкзак с контрастным основанием. По бокам расположены открытые карманы, спереди — отдельный карман с крупной надписью ELITE.",
+            en: "A teal backpack with a contrasting base. Open pockets sit on the sides, and a separate front pocket carries a large ELITE wordmark.",
+        },
+        details: {
+            ky: "Кара түп, каптал чөнтөктөр, молния илмектери",
+            ru: "Чёрное основание, боковые карманы, петли на молниях",
+            en: "Black base, side pockets, zipper loops",
+        },
+    },
+    {
+        code: "BP-06",
+        brand: "Nike",
+        price: "2500",
+        titles: {
+            ky: "Nike Elite рюкзагы — ак, алтын логотип менен",
+            ru: "Рюкзак Nike Elite — белый с золотистым логотипом",
+            en: "Nike Elite backpack — white with gold logo",
+        },
+        color: { ky: "ак, алтын логотип", ru: "белый с золотистым логотипом", en: "white with gold logo" },
+        desc: {
+            ky: "Ак корпус алтын графика жана кара түп менен толукталат. Майда буюмдарды негизги бөлүктү ачпай алдыңкы чөнтөккө салууга болот.",
+            ru: "Белый корпус дополнен золотистой графикой и чёрным основанием. Небольшие вещи можно убрать в передний карман, чтобы не открывать основное отделение.",
+            en: "The white body is finished with gold graphics and a black base. Small items can go in the front pocket without opening the main compartment.",
+        },
+        details: {
+            ky: "Алдыңкы чөнтөк молния менен, каптал чөнтөктөр, кара түп",
+            ru: "Передний карман на молнии, боковые карманы, чёрное основание",
+            en: "Zipped front pocket, side pockets, black base",
+        },
+    },
+    {
+        code: "BP-07",
+        brand: "Mix",
+        price: "1500",
+        titles: {
+            ky: "RUDIS Wrestling рюкзагы — кочкул көк, кызгылт сары молниялар менен",
+            ru: "Рюкзак RUDIS Wrestling — тёмно-синий с оранжевыми молниями",
+            en: "RUDIS Wrestling backpack — navy with orange zips",
+        },
+        color: { ky: "кочкул көк, кызгылт сары молниялар", ru: "тёмно-синий с оранжевыми молниями", en: "navy with orange zips" },
+        desc: {
+            ky: "Кең үстүнкү капкагы жана контраст молниялары бар рюкзак. Алдыңкы жана каптал чөнтөктөр спорт аксессуарларын бөлүп салууга жардам берет.",
+            ru: "Рюкзак с широкой верхней крышкой и контрастными молниями. Передний и боковые карманы помогают разложить спортивные аксессуары по отдельности.",
+            en: "A backpack with a wide top lid and contrast zips. Front and side pockets help keep sports accessories separate.",
+        },
+        details: {
+            ky: "Үстүнкү тутка накладка менен, капкактагы чөнтөк, каптал чөнтөктөр молния менен",
+            ru: "Верхняя ручка с накладкой, карман на крышке, боковые карманы на молниях",
+            en: "Padded top handle, lid pocket, zipped side pockets",
+        },
+    },
+    {
+        code: "BP-08",
+        brand: "Mix",
+        price: "1500",
+        titles: {
+            ky: "RUDIS Wrestling рюкзагы — кара, ак молниялар менен",
+            ru: "Рюкзак RUDIS Wrestling — чёрный с белыми молниями",
+            en: "RUDIS Wrestling backpack — black with white zips",
+        },
+        color: { ky: "кара, ак молниялар", ru: "чёрный с белыми молниями", en: "black with white zips" },
+        desc: {
+            ky: "Ак молниялар чөнтөктөрдүн контурун баса белгилейт. Негизги бөлүк үстүнөн ачылат, капкакта майда буюмдар үчүн өзүнчө чөнтөк бар.",
+            ru: "Белые молнии подчёркивают контуры карманов. Основное отделение открывается сверху, а на крышке есть отдельный карман для мелочей.",
+            en: "White zips pick out the pocket outlines. The main compartment opens from the top, and the lid has a separate pocket for small items.",
+        },
+        details: {
+            ky: "Үстүнкү тутка накладка менен, кош бегунок, алдыңкы жана каптал чөнтөктөр",
+            ru: "Верхняя ручка с накладкой, двойной бегунок, передний и боковые карманы",
+            en: "Padded top handle, dual zipper pulls, front and side pockets",
+        },
+    },
+    {
+        code: "BP-09",
+        brand: "Mix",
+        price: "2000",
+        titles: {
+            ky: "KELME рюкзагы — кара",
+            ru: "Рюкзак KELME — чёрный",
+            en: "KELME backpack — black",
+        },
+        color: { ky: "кара", ru: "чёрный", en: "black" },
+        desc: {
+            ky: "Вертикалдуу KELME жазуусу бар кара рюкзак. Горизонталдуу молния төмөнкү бөлүктү негизгиден өзүнчө ачууга мүмкүнчүлүк берет.",
+            ru: "Чёрный рюкзак с вертикальной надписью KELME. Горизонтальная молния отделяет нижнюю секцию, которую можно открыть независимо от основной.",
+            en: "A black backpack with a vertical KELME wordmark. A horizontal zip separates the lower section so it can be opened on its own.",
+        },
+        details: {
+            ky: "Төмөнкү бөлүк молния менен, үстүнкү тутка, ийин курлар",
+            ru: "Нижняя секция на молнии, верхняя ручка, плечевые лямки",
+            en: "Zipped lower section, top handle, shoulder straps",
+        },
+    },
+    {
+        code: "BP-10",
+        brand: "Nike",
+        price: "2500",
+        titles: {
+            ky: "Nike Elite рюкзагы — графит, боз принт менен",
+            ru: "Рюкзак Nike Elite — графитовый с серым принтом",
+            en: "Nike Elite backpack — graphite with grey print",
+        },
+        color: { ky: "графит, боз принт", ru: "графитовый с серым принтом", en: "graphite with grey print" },
+        desc: {
+            ky: "Бурчтуу боз рисунок корпус менен алдыңкы чөнтөктү каптайт. Ак логотип жана ELITE контур жазуусу графит түстү толуктайт.",
+            ru: "Угловатый серый рисунок покрывает корпус и передний карман. Белый логотип и контурная надпись ELITE дополняют графитовую расцветку.",
+            en: "An angular grey pattern covers the body and front pocket. A white logo and outlined ELITE wordmark finish the graphite colourway.",
+        },
+        details: {
+            ky: "Алдыңкы чөнтөк молния менен, каптал чөнтөктөр, караңгы түп",
+            ru: "Передний карман на молнии, боковые карманы, тёмное основание",
+            en: "Zipped front pocket, side pockets, dark base",
+        },
+    },
+    {
+        code: "BP-11",
+        brand: "Mix",
+        price: "2000",
+        titles: {
+            ky: "KELME рюкзагы — бордо кара менен",
+            ru: "Рюкзак KELME — бордовый с чёрным",
+            en: "KELME backpack — burgundy with black",
+        },
+        color: { ky: "бордо кара менен", ru: "бордовый с чёрным", en: "burgundy with black" },
+        desc: {
+            ky: "Бордо рюкзак кара төмөнкү бөлүк менен. Астынан өзүнчө кирүү негизги бөлүктү аралаштырбай экипировканын бир бөлүгүн алууга мүмкүнчүлүк берет.",
+            ru: "Бордовый рюкзак с чёрной нижней секцией. Отдельный вход снизу позволяет достать часть экипировки, не перебирая содержимое основного отделения.",
+            en: "A burgundy backpack with a black lower section. A separate bottom opening lets you take out kit without rummaging through the main compartment.",
+        },
+        details: {
+            ky: "Төмөнкү бөлүк молния менен, кара курлар, үстүнкү тутка",
+            ru: "Нижняя секция на молнии, чёрные лямки, верхняя ручка",
+            en: "Zipped lower section, black straps, top handle",
+        },
+    },
+    {
+        code: "BP-12",
+        brand: "Mix",
+        price: "2000",
+        titles: {
+            ky: "KELME рюкзагы — көк-жашыл кочкул көк менен",
+            ru: "Рюкзак KELME — сине-зелёный с тёмно-синим",
+            en: "KELME backpack — teal with navy",
+        },
+        color: { ky: "көк-жашыл кочкул көк менен", ru: "сине-зелёный с тёмно-синим", en: "teal with navy" },
+        desc: {
+            ky: "Көк-жашыл корпус кочкул көк түп менен айкалышат. Төмөнкү бөлүктө тор кыстарма жана ак лапа эмблемасы бар.",
+            ru: "Сине-зелёный корпус сочетается с тёмно-синим основанием. На нижней секции есть сетчатая вставка и белая эмблема с лапой.",
+            en: "A teal body pairs with a navy base. The lower section has a mesh insert and a white paw emblem.",
+        },
+        details: {
+            ky: "Төмөнкү бөлүк молния менен, тор кыстарма, үстүнкү тутка",
+            ru: "Нижняя секция на молнии, сетчатая вставка, верхняя ручка",
+            en: "Zipped lower section, mesh insert, top handle",
+        },
+    },
+    {
+        code: "BP-13",
+        brand: "Nike",
+        price: "1500",
+        titles: {
+            ky: "Nike рюкзагы — кара, вертикалдуу nike жазуусу менен",
+            ru: "Рюкзак Nike — чёрный с вертикальной надписью nike",
+            en: "Nike backpack — black with vertical nike wordmark",
+        },
+        color: { ky: "кара, вертикалдуу NIKE жазуусу", ru: "чёрный с вертикальной надписью NIKE", en: "black with vertical NIKE wordmark" },
+        desc: {
+            ky: "Кара рюкзак, контур NIKE жазуусу жана төмөнкү бөлүктө ак логотип. Каптал тор чөнтөктөрдө бөтөлкө жана майда буюмдарды кармоого ыңгайлуу.",
+            ru: "Чёрный рюкзак с контурной надписью NIKE и белым логотипом на нижнем отделении. В боковых сетчатых карманах удобно держать бутылку и мелочи.",
+            en: "A black backpack with an outlined NIKE wordmark and a white logo on the lower compartment. The mesh side pockets are handy for a bottle and small items.",
+        },
+        details: {
+            ky: "Каптал тор чөнтөктөр, төмөнкү бөлүк молния менен, үстүнкү илмек",
+            ru: "Боковые сетчатые карманы, нижнее отделение на молнии, верхняя петля",
+            en: "Mesh side pockets, zipped lower compartment, top loop",
+        },
+    },
+    {
+        code: "BP-14",
+        brand: "Nike",
+        price: "3000",
+        titles: {
+            ky: "Nike рюкзагы — кочкул көк, ак кыстарма менен",
+            ru: "Рюкзак Nike — тёмно-синий с белой вставкой",
+            en: "Nike backpack — navy with white insert",
+        },
+        color: { ky: "кочкул көк, ак кыстарма", ru: "тёмно-синий с белой вставкой", en: "navy with white insert" },
+        desc: {
+            ky: "Кочкул көк рюкзак кең ак кыстарма жана контур логотип менен. Астынан горизонталдуу молния өтөт, капталда ачык чөнтөк бар.",
+            ru: "Тёмно-синий рюкзак с широкой белой вставкой и контурным логотипом. Внизу проходит горизонтальная молния, сбоку расположен открытый карман.",
+            en: "A navy backpack with a wide white insert and an outlined logo. A horizontal zip runs along the bottom, with an open pocket on the side.",
+        },
+        details: {
+            ky: "Каптал чөнтөк, төмөнкү молния, ийин курлар",
+            ru: "Боковой карман, нижняя молния, плечевые лямки",
+            en: "Side pocket, bottom zip, shoulder straps",
+        },
+    },
+    {
+        code: "BP-15",
+        brand: "Mix",
+        price: "2000",
+        titles: {
+            ky: "KELME рюкзагы — көк кызгылт сары менен",
+            ru: "Рюкзак KELME — синий с оранжевым",
+            en: "KELME backpack — blue with orange",
+        },
+        color: { ky: "көк кызгылт сары менен", ru: "синий с оранжевым", en: "blue with orange" },
+        desc: {
+            ky: "Жаркыраган көк рюкзак кызгылт сары төмөнкү бөлүк менен. Тор кыстарма алдыда, ак KELME жазуусу негизги бөлүк боюнда өтөт.",
+            ru: "Ярко-синий рюкзак с оранжевой нижней секцией. Сетчатая вставка расположена спереди, а белая надпись KELME идёт вдоль основного отделения.",
+            en: "A bright-blue backpack with an orange lower section. A mesh insert sits on the front, and a white KELME wordmark runs along the main compartment.",
+        },
+        details: {
+            ky: "Төмөнкү бөлүк молния менен, тор кыстарма, үстүнкү тутка",
+            ru: "Нижняя секция на молнии, сетчатая вставка, верхняя ручка",
+            en: "Zipped lower section, mesh insert, top handle",
+        },
+    },
+    {
+        code: "BP-16",
+        brand: "Nike",
+        price: "3000",
+        titles: {
+            ky: "Nike Elite рюкзагы — кара, ак кыстарма жана алтын деталдар менен",
+            ru: "Рюкзак Nike Elite — чёрный с белой вставкой и золотистыми деталями",
+            en: "Nike Elite backpack — black with white insert and gold details",
+        },
+        color: { ky: "кара, ак кыстарма жана алтын деталдар", ru: "чёрный с белой вставкой и золотистыми деталями", en: "black with white insert and gold details" },
+        desc: {
+            ky: "Алтын ELITE жазуусу ак вертикалдуу кыстармада жайгашкан. Төмөнкү молния рюкзактын түбү боюнда өтөт.",
+            ru: "Золотистая надпись ELITE расположена на белой вертикальной вставке. Нижняя молния проходит вдоль основания рюкзака.",
+            en: "A gold ELITE wordmark sits on the white vertical insert. The bottom zip runs along the base of the backpack.",
+        },
+        details: {
+            ky: "Каптал чөнтөк, төмөнкү молния, контур логотип",
+            ru: "Боковой карман, нижняя молния, контурный логотип",
+            en: "Side pocket, bottom zip, outlined logo",
+        },
+    },
+    {
+        code: "BP-17",
+        brand: "Nike",
+        price: "1500",
+        titles: {
+            ky: "Nike рюкзагы — боз, вертикалдуу nike жазуусу менен",
+            ru: "Рюкзак Nike — серый с вертикальной надписью nike",
+            en: "Nike backpack — grey with vertical nike wordmark",
+        },
+        color: { ky: "боз, вертикалдуу NIKE жазуусу", ru: "серый с вертикальной надписью NIKE", en: "grey with vertical NIKE wordmark" },
+        desc: {
+            ky: "Боз рюкзак кара тор каптал чөнтөктөр менен. Төмөнкү бөлүктүн эки бегуногу бар өз кириши бар, буюмдарга тез жетүү үчүн.",
+            ru: "Серый рюкзак с чёрными боковыми карманами из сетки. У нижней секции свой вход с двумя бегунками для быстрого доступа к вещам.",
+            en: "A grey backpack with black mesh side pockets. The lower section has its own dual-zip opening for quick access.",
+        },
+        details: {
+            ky: "Төмөнкү бөлүк молния менен, тор чөнтөктөр, үстүнкү илмек",
+            ru: "Нижняя секция на молнии, сетчатые карманы, верхняя петля",
+            en: "Zipped lower section, mesh pockets, top loop",
+        },
+    },
+    {
+        code: "BP-18",
+        brand: "Nike",
+        price: "1500",
+        titles: {
+            ky: "Nike рюкзагы — кочкул көк, вертикалдуу nike жазуусу менен",
+            ru: "Рюкзак Nike — тёмно-синий с вертикальной надписью nike",
+            en: "Nike backpack — navy with vertical nike wordmark",
+        },
+        color: { ky: "кочкул көк, вертикалдуу NIKE жазуусу", ru: "тёмно-синий с вертикальной надписью NIKE", en: "navy with vertical NIKE wordmark" },
+        desc: {
+            ky: "Кочкул көк рюкзак ак графика менен. Негизги бөлүк үстүнөн ачылат, төмөнкү бөлүк жана тор чөнтөктөр аксессуарларды өзүнчө кармоого мүмкүнчүлүк берет.",
+            ru: "Тёмно-синий рюкзак с белой графикой. Основное отделение открывается сверху, а нижняя секция и сетчатые карманы позволяют хранить аксессуары отдельно.",
+            en: "A navy backpack with white graphics. The main compartment opens from the top, while the lower section and mesh pockets keep accessories separate.",
+        },
+        details: {
+            ky: "Төмөнкү бөлүк эки бегунок менен, тор чөнтөктөр, үстүнкү илмек",
+            ru: "Нижнее отделение с двумя бегунками, сетчатые карманы, верхняя петля",
+            en: "Lower compartment with dual zipper pulls, mesh pockets, top loop",
+        },
+    },
+];
+
+const sporticBagProducts = (startId: number, lang: Lang) =>
+    sporticBagItems.map((item, index) => {
+        const photos = [1, 2, 3].map((n) => `/catalog/rugzak/sportic/${item.code}-${n}.jpg`);
+        const priceLabel = item.price.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        return {
+            id: startId + index,
+            title: item.titles[lang],
+            price: item.price,
+            sizes: ["Standard"],
+            photo: photos[0],
+            hoverPhoto: photos[1],
+            gallery: photos,
+            category: "Рюкзаки",
+            subCategory: item.brand,
+            group: item.brand === "Nike" ? "sportic-bags-nike" : "sportic-bags-mix",
+            colorName: item.color[lang],
+            description: `${item.desc[lang]}\n\n${item.details[lang]}\n\n${
+                { ky: `Баасы — ${priceLabel} сом.`, ru: `Цена — ${priceLabel} сом.`, en: `Price — ${priceLabel} som.` }[lang]
+            }`,
+            photoFit: "contain" as const,
+            openModal: true,
+            photoSides: true,
+        };
+    });
+
 const taekwondoFormaFront = "catalog/tecvando,karate/forma/08e996bc-d38e-4687-b713-39f248a92cbc.jpg";
 const taekwondoFormaBack = "catalog/tecvando,karate/forma/81a6a3ea-c1ce-4270-94ad-687d3f8304f2.jpg";
 
@@ -1316,13 +1893,119 @@ const mixBagPairs = [
     { file: "catalog/bag/28.png", hover: "catalog/bag/28.png" },
 ];
 
-const extraFootballDemBibs = [
-    "catalog/fudbol/forma/photo_5420463704010070793_y.jpg",
-    "catalog/fudbol/forma/photo_5420463704010070794_y.jpg",
-    "catalog/fudbol/forma/photo_5420463704010070795_y.jpg",
-    "catalog/fudbol/forma/photo_5420463704010070796_y.jpg",
-    "catalog/fudbol/forma/photo_5420463704010070797_y.jpg",
+const extraFootballDemBibItems: {
+    color: string;
+    titles: Record<Lang, string>;
+    colorName: Record<Lang, string>;
+    desc: Record<Lang, string>;
+}[] = [
+    {
+        color: "orange",
+        titles: {
+            ky: "Манишка DEM (кызгылт сары)",
+            ru: "Манишка DEM (оранжевая)",
+            en: "DEM training bib (orange)",
+        },
+        colorName: { ky: "кызгылт сары", ru: "оранжевая", en: "orange" },
+        desc: {
+            ky: "Машыгууда команданы айырмалоо үчүн тор көздүү манишка. Кызгылт сары түс. Өлчөмдөрү M, XL, 3XL. Баасы — 350 сом.",
+            ru: "Сетчатая манишка для тренировок. Оранжевый цвет. Размеры M, XL, 3XL. Цена — 350 сом.",
+            en: "Mesh training bib. Orange. Sizes M, XL, 3XL. Price 350 som.",
+        },
+    },
+    {
+        color: "yellow",
+        titles: {
+            ky: "Манишка DEM (сары)",
+            ru: "Манишка DEM (жёлтая)",
+            en: "DEM training bib (yellow)",
+        },
+        colorName: { ky: "сары", ru: "жёлтая", en: "yellow" },
+        desc: {
+            ky: "Машыгууда команданы айырмалоо үчүн тор көздүү манишка. Сары түс. Өлчөмдөрү M, XL, 3XL. Баасы — 350 сом.",
+            ru: "Сетчатая манишка для тренировок. Жёлтый цвет. Размеры M, XL, 3XL. Цена — 350 сом.",
+            en: "Mesh training bib. Yellow. Sizes M, XL, 3XL. Price 350 som.",
+        },
+    },
+    {
+        color: "lime",
+        titles: {
+            ky: "Манишка DEM (салат)",
+            ru: "Манишка DEM (салатовая)",
+            en: "DEM training bib (lime)",
+        },
+        colorName: { ky: "салат", ru: "салатовая", en: "lime" },
+        desc: {
+            ky: "Машыгууда команданы айырмалоо үчүн тор көздүү манишка. Салат түс. Өлчөмдөрү M, XL, 3XL. Баасы — 350 сом.",
+            ru: "Сетчатая манишка для тренировок. Салатовый цвет. Размеры M, XL, 3XL. Цена — 350 сом.",
+            en: "Mesh training bib. Lime. Sizes M, XL, 3XL. Price 350 som.",
+        },
+    },
+    {
+        color: "red",
+        titles: {
+            ky: "Манишка DEM (кызыл)",
+            ru: "Манишка DEM (красная)",
+            en: "DEM training bib (red)",
+        },
+        colorName: { ky: "кызыл", ru: "красная", en: "red" },
+        desc: {
+            ky: "Машыгууда команданы айырмалоо үчүн тор көздүү манишка. Кызыл түс. Өлчөмдөрү M, XL, 3XL. Баасы — 350 сом.",
+            ru: "Сетчатая манишка для тренировок. Красный цвет. Размеры M, XL, 3XL. Цена — 350 сом.",
+            en: "Mesh training bib. Red. Sizes M, XL, 3XL. Price 350 som.",
+        },
+    },
+    {
+        color: "blue",
+        titles: {
+            ky: "Манишка DEM (көк)",
+            ru: "Манишка DEM (синяя)",
+            en: "DEM training bib (blue)",
+        },
+        colorName: { ky: "көк", ru: "синяя", en: "blue" },
+        desc: {
+            ky: "Машыгууда команданы айырмалоо үчүн тор көздүү манишка. Көк түс. Өлчөмдөрү M, XL, 3XL. Баасы — 350 сом.",
+            ru: "Сетчатая манишка для тренировок. Синий цвет. Размеры M, XL, 3XL. Цена — 350 сом.",
+            en: "Mesh training bib. Blue. Sizes M, XL, 3XL. Price 350 som.",
+        },
+    },
+    {
+        color: "white",
+        titles: {
+            ky: "Манишка DEM (ак)",
+            ru: "Манишка DEM (белая)",
+            en: "DEM training bib (white)",
+        },
+        colorName: { ky: "ак", ru: "белая", en: "white" },
+        desc: {
+            ky: "Машыгууда команданы айырмалоо үчүн тор көздүү манишка. Ак түс. Өлчөмдөрү M, XL, 3XL. Баасы — 350 сом.",
+            ru: "Сетчатая манишка для тренировок. Белый цвет. Размеры M, XL, 3XL. Цена — 350 сом.",
+            en: "Mesh training bib. White. Sizes M, XL, 3XL. Price 350 som.",
+        },
+    },
 ];
+
+const extraFootballDemBibProducts = (startId: number, lang: Lang) =>
+    extraFootballDemBibItems.map((item, index) => {
+        const photos = [`/bib/${item.color}/v01.jpg`, `/bib/${item.color}/v02.jpg`];
+        return {
+            id: startId + index,
+            title: item.titles[lang],
+            price: "350",
+            sizes: ["M", "XL", "3XL"],
+            photo: photos[0],
+            hoverPhoto: photos[1],
+            gallery: photos,
+            category: "Футбол",
+            subCategory: "Аксессуары",
+            group: "sportic-dem-bibs",
+            colorName: item.colorName[lang],
+            description: item.desc[lang],
+            photoFit: "contain" as const,
+            openModal: true,
+            photoSides: true,
+        };
+    });
 
 const extraFootballGoalkeeperKits = [
     "catalog/fudbol/forma/vratar1.png",
@@ -1335,6 +2018,8 @@ const extraFootballGoalkeeperKits = [
 
 function buildExtraCatalog(lang: Lang) {
     return [
+        ...sporticBoxingBagProducts(9600, lang),
+        ...sporticBagProducts(9700, lang),
         ...mmaFormaProducts(8000, lang),
         ...mmaExtraGloveItems.map((item, index) => {
             const photo = encodePhoto(item.file);
@@ -1389,16 +2074,43 @@ function buildExtraCatalog(lang: Lang) {
                 subCategory: "Mix",
             };
         }),
-        ...fromFiles(9200, extraFootballDemBibs, "Футбол", "Форма", {
-            ky: "Футболные манежки",
-            ru: "Футбольные манежки",
-            en: "Football bibs",
-        }, lang, "300", ["M", "XL", "3XL"]),
-        ...fromFiles(9210, extraFootballGoalkeeperKits, "Футбол", "Форма", {
-            ky: "Вратарская форма",
-            ru: "Вратарская форма",
-            en: "Goalkeeper kit",
-        }, lang, "1500", ["2XS", "XS", "S", "M", "L", "XL", "2XL", "3XL"]),
+        ...extraFootballDemBibProducts(9200, lang),
+        ...extraFootballGoalkeeperKits.map((file, index) => {
+            const photo = encodePhoto(file);
+            const colors = [
+                { ky: "сары / кара", ru: "жёлтый / чёрный", en: "yellow / black" },
+                { ky: "кызыл / кара", ru: "красный / чёрный", en: "red / black" },
+                { ky: "кара / ак", ru: "чёрный / белый", en: "black / white" },
+                { ky: "кызыл", ru: "красный", en: "red" },
+                { ky: "салат", ru: "салатовый", en: "lime" },
+                { ky: "кызгылт сары", ru: "оранжевый", en: "orange" },
+            ][index] || { ky: "стандарт", ru: "стандарт", en: "standard" };
+            const title = {
+                ky: `Дарбазачы формасы (${colors.ky})`,
+                ru: `Вратарская форма (${colors.ru})`,
+                en: `Goalkeeper kit (${colors.en})`,
+            }[lang];
+            return {
+                id: 9210 + index,
+                title,
+                price: "1500",
+                sizes: ["2XS", "XS", "S", "M", "L", "XL", "2XL", "3XL"],
+                photo,
+                hoverPhoto: photo,
+                gallery: [photo],
+                category: "Футбол",
+                subCategory: "Форма",
+                group: "goalkeeper",
+                line: { ky: "Дарбазачы", ru: "Вратарская", en: "Goalkeeper" }[lang],
+                colorName: colors[lang],
+                description: {
+                    ky: `Дарбазачы комплекти. Түсү: ${colors.ky}.`,
+                    ru: `Вратарский комплект. Цвет: ${colors.ru}.`,
+                    en: `Goalkeeper set. Colour: ${colors.en}.`,
+                }[lang],
+                photoFit: "contain" as const,
+            };
+        }),
     ];
 }
 

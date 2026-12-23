@@ -294,7 +294,7 @@ export default function ProductDetailModal({
                         )}
 
                         {active.description && (
-                            <p className="mt-4 text-sm leading-relaxed text-[#123a5f]">{active.description}</p>
+                            <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-[#123a5f]">{active.description}</p>
                         )}
 
                         {active.sizes?.length > 0 && (

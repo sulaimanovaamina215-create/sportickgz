@@ -18,7 +18,7 @@ export type CatalogProduct = {
 type Lang = "ky" | "ru" | "en";
 type ByLang<T> = Record<Lang, T>;
 
-type Kind = "kit" | "halfzip" | "windbreaker" | "socks" | "bag" | "bib";
+type Kind = "kit" | "halfzip" | "windbreaker" | "socks" | "bag" | "bib" | "fleece" | "gloves" | "thermal";
 type ColorKey = "blue" | "black" | "red" | "cyan" | "yellow" | "lime" | "white" | "orange" | "grey";
 type Variant = "adultsKids" | "crop";
 
@@ -55,7 +55,7 @@ const kinds: Record<
 > = {
     kit: {
         category: { ky: "Формалар", ru: "Формы", en: "Uniforms" },
-        title: { ky: "Футбол формасы", ru: "Футбольная форма", en: "Football kit" },
+        title: { ky: "Оюн формасы DEM", ru: "Игровая форма DEM", en: "DEM match kit" },
         price: { ky: "1000с", ru: "1000р", en: "35$" },
         sizes: {
             ky: ["S", "M", "L", "XL", "XXL"],
@@ -105,6 +105,74 @@ const kinds: Record<
         price: { ky: "350с", ru: "350", en: "4$" },
         sizes: { ky: ["M", "XL", "3XL"], ru: ["M", "XL", "3XL"], en: ["M", "XL", "3XL"] },
         keywords: ["манишка", "манишки", "манишкалар", "накидка", "безрукавка", "жилетка", "bib", "pinnie", "vest"],
+    },
+    fleece: {
+        category: { ky: "Кышкы аксессуарлар", ru: "Зимние аксессуары", en: "Winter accessories" },
+        title: { ky: "Флис комплект DEM 3-в-1", ru: "Флисовый комплект DEM 3 в 1", en: "DEM fleece 3-in-1 set" },
+        price: { ky: "1000", ru: "1000", en: "1000" },
+        sizes: { ky: ["S", "M", "L"], ru: ["S", "M", "L"], en: ["S", "M", "L"] },
+        keywords: [
+            "флис",
+            "флисовый",
+            "комплект",
+            "шапка",
+            "горловик",
+            "снуд",
+            "перчатки",
+            "перчатка",
+            "кол кап",
+            "моюндук",
+            "beanie",
+            "gloves",
+            "fleece",
+            "hat",
+            "neck",
+            "зима",
+            "cold",
+            "3 в 1",
+            "3-в-1",
+        ],
+    },
+    gloves: {
+        category: { ky: "Кышкы аксессуарлар", ru: "Зимние аксессуары", en: "Winter accessories" },
+        title: { ky: "DEM спорттук кол каптары", ru: "Спортивные перчатки DEM", en: "DEM sports gloves" },
+        price: { ky: "500", ru: "500", en: "500" },
+        sizes: { ky: ["S", "M", "L"], ru: ["S", "M", "L"], en: ["S", "M", "L"] },
+        keywords: [
+            "перчатки",
+            "перчатка",
+            "кол кап",
+            "кол каптар",
+            "gloves",
+            "спорттук",
+            "спортивные",
+            "тренировка",
+            "мяч",
+        ],
+    },
+    thermal: {
+        category: { ky: "Кышкы аксессуарлар", ru: "Зимние аксессуары", en: "Winter accessories" },
+        title: { ky: "Кара термо кийим DEM, начёс менен", ru: "Чёрное термобельё DEM с начёсом", en: "Black DEM thermal underwear with fleece" },
+        price: { ky: "1500", ru: "1500", en: "1500" },
+        sizes: {
+            ky: ["3XS", "2XS", "XS", "S", "M", "L", "XL", "2XL", "3XL"],
+            ru: ["3XS", "2XS", "XS", "S", "M", "L", "XL", "2XL", "3XL"],
+            en: ["3XS", "2XS", "XS", "S", "M", "L", "XL", "2XL", "3XL"],
+        },
+        keywords: [
+            "термобельё",
+            "термобелье",
+            "термо",
+            "начёс",
+            "начес",
+            "лонгслив",
+            "термоштаны",
+            "кальсоны",
+            "thermal",
+            "underwear",
+            "base layer",
+            "жылуу",
+        ],
     },
 };
 
@@ -376,9 +444,9 @@ const sources: SourceItem[] = [
         sizes: ["S", "M", "L", "XL", "2XL"],
         price: { ky: "1500", ru: "1500", en: "1500" },
         title: {
-            ky: "DEM футбол формасы (көк / ак)",
-            ru: "Футбольная форма DEM (синий / белый)",
-            en: "DEM football kit (blue / white)",
+            ky: "DEM оюн формасы (көк / ак)",
+            ru: "Игровая форма DEM (синий / белый)",
+            en: "DEM match kit (blue / white)",
         },
         colorName: {
             ky: "көк / ак",
@@ -410,9 +478,9 @@ const sources: SourceItem[] = [
         sizes: ["S", "M", "L", "XL", "2XL"],
         price: { ky: "1500", ru: "1500", en: "1500" },
         title: {
-            ky: "DEM футбол формасы (кара / алтын)",
-            ru: "Футбольная форма DEM (чёрный / золотой)",
-            en: "DEM football kit (black / gold)",
+            ky: "DEM оюн формасы (кара / алтын)",
+            ru: "Игровая форма DEM (чёрный / золотой)",
+            en: "DEM match kit (black / gold)",
         },
         colorName: {
             ky: "кара / алтын",
@@ -443,9 +511,9 @@ const sources: SourceItem[] = [
         sizes: ["S", "M", "L", "XL", "2XL"],
         price: { ky: "1500", ru: "1500", en: "1500" },
         title: {
-            ky: "DEM футбол формасы (кызыл / ак)",
-            ru: "Футбольная форма DEM (красный / белый)",
-            en: "DEM football kit (red / white)",
+            ky: "DEM оюн формасы (кызыл / ак)",
+            ru: "Игровая форма DEM (красный / белый)",
+            en: "DEM match kit (red / white)",
         },
         colorName: {
             ky: "кызыл ак коюлма, кара шорт",
@@ -475,9 +543,9 @@ const sources: SourceItem[] = [
         sizes: ["S", "M", "L", "XL", "2XL"],
         price: { ky: "1500", ru: "1500", en: "1500" },
         title: {
-            ky: "DEM футбол формасы (кызыл / кара)",
-            ru: "Футбольная форма DEM (красный / чёрный)",
-            en: "DEM football kit (red / black)",
+            ky: "DEM оюн формасы (кызыл / кара)",
+            ru: "Игровая форма DEM (красный / чёрный)",
+            en: "DEM match kit (red / black)",
         },
         colorName: {
             ky: "кызыл, кара элементтер",
@@ -508,9 +576,9 @@ const sources: SourceItem[] = [
         sizes: ["S", "M", "L", "XL", "2XL"],
         price: { ky: "1500", ru: "1500", en: "1500" },
         title: {
-            ky: "DEM футбол формасы (ак / кара)",
-            ru: "Футбольная форма DEM (белый / чёрный)",
-            en: "DEM football kit (white / black)",
+            ky: "DEM оюн формасы (ак / кара)",
+            ru: "Игровая форма DEM (белый / чёрный)",
+            en: "DEM match kit (white / black)",
         },
         colorName: {
             ky: "ак, кара элементтер",
@@ -542,9 +610,9 @@ const sources: SourceItem[] = [
         sizes: ["3XS", "2XS", "XS", "S", "M", "L", "XL", "2XL", "3XL"],
         price: { ky: "1000", ru: "1000", en: "1000" },
         title: {
-            ky: "DEM футбол формасы (асман көк)",
-            ru: "Футбольная форма DEM (голубой)",
-            en: "DEM football kit (sky blue)",
+            ky: "DEM оюн формасы (асман көк)",
+            ru: "Игровая форма DEM (голубой)",
+            en: "DEM match kit (sky blue)",
         },
         colorName: {
             ky: "асман көк, көк диагонал тилкелер, ак кайма",
@@ -576,9 +644,9 @@ const sources: SourceItem[] = [
         sizes: ["3XS", "2XS", "XS", "S", "M", "L", "XL", "2XL", "3XL"],
         price: { ky: "1000", ru: "1000", en: "1000" },
         title: {
-            ky: "DEM футбол формасы (ак / кара / кызыл)",
-            ru: "Футбольная форма DEM (белый / чёрный / красный)",
-            en: "DEM football kit (white / black / red)",
+            ky: "DEM оюн формасы (ак / кара / кызыл)",
+            ru: "Игровая форма DEM (белый / чёрный / красный)",
+            en: "DEM match kit (white / black / red)",
         },
         colorName: {
             ky: "ак, кара, кызыл",
@@ -610,9 +678,9 @@ const sources: SourceItem[] = [
         sizes: ["3XS", "2XS", "XS", "S", "M", "L", "XL", "2XL", "3XL"],
         price: { ky: "1000", ru: "1000", en: "1000" },
         title: {
-            ky: "DEM футбол формасы (ак / боз тилке)",
-            ru: "Футбольная форма DEM (белый / серые полосы)",
-            en: "DEM football kit (white / grey stripes)",
+            ky: "DEM оюн формасы (ак / боз тилке)",
+            ru: "Игровая форма DEM (белый / серые полосы)",
+            en: "DEM match kit (white / grey stripes)",
         },
         colorName: {
             ky: "ак, боз диагонал тилкелер, кара шорт",
@@ -643,9 +711,9 @@ const sources: SourceItem[] = [
         sizes: ["3XS", "2XS", "XS", "S", "M", "L", "XL", "2XL", "3XL"],
         price: { ky: "1000", ru: "1000", en: "1000" },
         title: {
-            ky: "DEM футбол формасы (кара / кызыл)",
-            ru: "Футбольная форма DEM (чёрный / красный)",
-            en: "DEM football kit (black / red)",
+            ky: "DEM оюн формасы (кара / кызыл)",
+            ru: "Игровая форма DEM (чёрный / красный)",
+            en: "DEM match kit (black / red)",
         },
         colorName: {
             ky: "кара, кызыл V-жака жана жең каймасы",
@@ -677,9 +745,9 @@ const sources: SourceItem[] = [
         sizes: ["3XS", "2XS", "XS", "S", "M", "L", "XL", "2XL", "3XL"],
         price: { ky: "1000", ru: "1000", en: "1000" },
         title: {
-            ky: "DEM футбол формасы (кызыл / ак)",
-            ru: "Футбольная форма DEM (красный с белым)",
-            en: "DEM football kit (red with white)",
+            ky: "DEM оюн формасы (кызыл / ак)",
+            ru: "Игровая форма DEM (красный с белым)",
+            en: "DEM match kit (red with white)",
         },
         colorName: {
             ky: "кызыл, ак V-жака, ийин жана жең каймасы",
@@ -711,9 +779,9 @@ const sources: SourceItem[] = [
         sizes: ["3XS", "2XS", "XS", "S", "M", "L", "XL", "2XL", "3XL"],
         price: { ky: "1000", ru: "1000", en: "1000" },
         title: {
-            ky: "DEM футбол формасы (бордо)",
-            ru: "Футбольная форма DEM (бордовый)",
-            en: "DEM football kit (burgundy)",
+            ky: "DEM оюн формасы (бордо)",
+            ru: "Игровая форма DEM (бордовый)",
+            en: "DEM match kit (burgundy)",
         },
         colorName: {
             ky: "бордо, ак жана кочкул көк кайма",
@@ -745,9 +813,9 @@ const sources: SourceItem[] = [
         sizes: ["3XS", "2XS", "XS", "S", "M"],
         price: { ky: "1000", ru: "1000", en: "1000" },
         title: {
-            ky: "DEM футбол формасы (бирюза / кочкул көк)",
-            ru: "Футбольная форма DEM (бирюзовый / тёмно-синий)",
-            en: "DEM football kit (turquoise / navy)",
+            ky: "DEM оюн формасы (бирюза / кочкул көк)",
+            ru: "Игровая форма DEM (бирюзовый / тёмно-синий)",
+            en: "DEM match kit (turquoise / navy)",
         },
         colorName: {
             ky: "бирюза футболка, кочкул көк шорт",
@@ -779,9 +847,9 @@ const sources: SourceItem[] = [
         sizes: ["3XS", "2XS", "XS", "S", "M"],
         price: { ky: "1000", ru: "1000", en: "1000" },
         title: {
-            ky: "DEM футбол формасы (көк / сары)",
-            ru: "Футбольная форма DEM (синий / жёлтый)",
-            en: "DEM football kit (blue / yellow)",
+            ky: "DEM оюн формасы (көк / сары)",
+            ru: "Игровая форма DEM (синий / жёлтый)",
+            en: "DEM match kit (blue / yellow)",
         },
         colorName: {
             ky: "көк, сары V-жака жана жең каймасы",
@@ -813,9 +881,9 @@ const sources: SourceItem[] = [
         sizes: ["3XS", "2XS", "XS", "S", "M"],
         price: { ky: "1000", ru: "1000", en: "1000" },
         title: {
-            ky: "DEM футбол формасы (кызгылт сары / кочкул көк)",
-            ru: "Футбольная форма DEM (оранжевый / тёмно-синий)",
-            en: "DEM football kit (orange / navy)",
+            ky: "DEM оюн формасы (кызгылт сары / кочкул көк)",
+            ru: "Игровая форма DEM (оранжевый / тёмно-синий)",
+            en: "DEM match kit (orange / navy)",
         },
         colorName: {
             ky: "кызгылт сары футболка, кочкул көк шорт",
@@ -1420,11 +1488,11 @@ const sources: SourceItem[] = [
     {
         id: 69,
         kind: "bib",
-        photo: "/bib/orange/v01.png",
-        hoverPhoto: "/bib/orange/v02.png",
+        photo: "/bib/orange/v01.jpg",
+        hoverPhoto: "/bib/orange/v02.jpg",
         gallery: [
-            "/bib/orange/v01.png",
-            "/bib/orange/v02.png",
+            "/bib/orange/v01.jpg",
+            "/bib/orange/v02.jpg",
         ],
         colors: ["orange"],
         sizes: ["M", "XL", "3XL"],
@@ -1448,11 +1516,11 @@ const sources: SourceItem[] = [
     {
         id: 70,
         kind: "bib",
-        photo: "/bib/yellow/v01.png",
-        hoverPhoto: "/bib/yellow/v02.png",
+        photo: "/bib/yellow/v01.jpg",
+        hoverPhoto: "/bib/yellow/v02.jpg",
         gallery: [
-            "/bib/yellow/v01.png",
-            "/bib/yellow/v02.png",
+            "/bib/yellow/v01.jpg",
+            "/bib/yellow/v02.jpg",
         ],
         colors: ["yellow"],
         sizes: ["M", "XL", "3XL"],
@@ -1476,11 +1544,11 @@ const sources: SourceItem[] = [
     {
         id: 71,
         kind: "bib",
-        photo: "/bib/lime/v01.png",
-        hoverPhoto: "/bib/lime/v02.png",
+        photo: "/bib/lime/v01.jpg",
+        hoverPhoto: "/bib/lime/v02.jpg",
         gallery: [
-            "/bib/lime/v01.png",
-            "/bib/lime/v02.png",
+            "/bib/lime/v01.jpg",
+            "/bib/lime/v02.jpg",
         ],
         colors: ["lime"],
         sizes: ["M", "XL", "3XL"],
@@ -1504,11 +1572,11 @@ const sources: SourceItem[] = [
     {
         id: 72,
         kind: "bib",
-        photo: "/bib/red/v01.png",
-        hoverPhoto: "/bib/red/v02.png",
+        photo: "/bib/red/v01.jpg",
+        hoverPhoto: "/bib/red/v02.jpg",
         gallery: [
-            "/bib/red/v01.png",
-            "/bib/red/v02.png",
+            "/bib/red/v01.jpg",
+            "/bib/red/v02.jpg",
         ],
         colors: ["red"],
         sizes: ["M", "XL", "3XL"],
@@ -1532,11 +1600,11 @@ const sources: SourceItem[] = [
     {
         id: 73,
         kind: "bib",
-        photo: "/bib/blue/v01.png",
-        hoverPhoto: "/bib/blue/v02.png",
+        photo: "/bib/blue/v01.jpg",
+        hoverPhoto: "/bib/blue/v02.jpg",
         gallery: [
-            "/bib/blue/v01.png",
-            "/bib/blue/v02.png",
+            "/bib/blue/v01.jpg",
+            "/bib/blue/v02.jpg",
         ],
         colors: ["blue"],
         sizes: ["M", "XL", "3XL"],
@@ -1560,11 +1628,11 @@ const sources: SourceItem[] = [
     {
         id: 74,
         kind: "bib",
-        photo: "/bib/white/v01.png",
-        hoverPhoto: "/bib/white/v02.png",
+        photo: "/bib/white/v01.jpg",
+        hoverPhoto: "/bib/white/v02.jpg",
         gallery: [
-            "/bib/white/v01.png",
-            "/bib/white/v02.png",
+            "/bib/white/v01.jpg",
+            "/bib/white/v02.jpg",
         ],
         colors: ["white"],
         sizes: ["M", "XL", "3XL"],
@@ -1583,6 +1651,122 @@ const sources: SourceItem[] = [
             ky: "Машыгууда команданы айырмалоо үчүн тор көздүү манишка. Ак түс. Тегерек моюн. Алдында чоң DEM логотиби, артында кичине логотип.",
             ru: "Сетчатая манишка для тренировок, чтобы отличать команды. Белый цвет. Круглый вырез. Крупный логотип DEM спереди и небольшой логотип сзади.",
             en: "Mesh training bib for telling teams apart. White. Round neck. Large DEM logo on the front and a small logo on the back.",
+        },
+    },
+    {
+        id: 78,
+        kind: "fleece",
+        photo: "/dem/fleece/v01.jpg",
+        hoverPhoto: "/dem/fleece/v02.jpg",
+        gallery: [
+            "/dem/fleece/v01.jpg",
+            "/dem/fleece/v02.jpg",
+            "/dem/fleece/v03.jpg",
+        ],
+        colors: ["black"],
+        sizes: ["S", "M", "L"],
+        price: { ky: "1000", ru: "1000", en: "1000" },
+        title: {
+            ky: "Флис комплект DEM 3-в-1",
+            ru: "Флисовый комплект DEM 3 в 1",
+            en: "DEM fleece 3-in-1 set",
+        },
+        colorName: {
+            ky: "кара",
+            ru: "чёрный",
+            en: "black",
+        },
+        description: {
+            ky: "Муздак аба ырайында машыгуу жана сейилдөө үчүн шапка, моюндук жана кол кап. Фиксаторлуу боолор шапка менен моюндуктун отурушун жөнгө салат. Кол каптарды бири-бирине бекитип, жуптун бирин жоготпой койсо болот. Өлчөмдөрү S–L. Комплекттин баасы 1 000 сом. Буюмдар өзүнчө сатылбайт.",
+            ru: "Шапка, горловик и перчатки для тренировок и прогулок в холодную погоду. Шнурки с фиксаторами позволяют отрегулировать посадку шапки и горловика. Перчатки можно скрепить между собой, чтобы не потерять одну из пары. Размеры — S–L. Цена — 1 000 сом за комплект. Предметы по отдельности не продаются.",
+            en: "Beanie, neck warmer and gloves for training and walks in cold weather. Drawcords with toggles adjust the fit of the beanie and neck warmer. The gloves can be clipped together so one of the pair is not lost. Sizes S–L. Price 1,000 som per set. Items are not sold separately.",
+        },
+    },
+    {
+        id: 79,
+        kind: "gloves",
+        photo: "/dem/gloves/v01.jpg",
+        hoverPhoto: "/dem/gloves/v02.jpg",
+        gallery: [
+            "/dem/gloves/v01.jpg",
+            "/dem/gloves/v02.jpg",
+            "/dem/gloves/v03.jpg",
+        ],
+        colors: ["black"],
+        sizes: ["S", "M", "L"],
+        price: { ky: "500", ru: "500", en: "500" },
+        title: {
+            ky: "DEM спорттук кол каптары",
+            ru: "Спортивные перчатки DEM",
+            en: "DEM sports gloves",
+        },
+        colorName: {
+            ky: "кара",
+            ru: "чёрные",
+            en: "black",
+        },
+        description: {
+            ky: "Сыртта машыгуу үчүн кара кол кап. Алакандагы рельеф топту кармаганга жардам берет, кенен кайыш билекке тыгыз жабышат. Өлчөмдөрү S–L. Баасы жубуна 500 сом.",
+            ru: "Чёрные перчатки для тренировок на улице. Рельефный рисунок на ладонях помогает удерживать мяч, а широкие манжеты плотно прилегают к запястьям. Размеры — S–L. Цена — 500 сом за пару.",
+            en: "Black gloves for outdoor training. The textured palms help hold the ball, and the wide cuffs sit snugly on the wrists. Sizes S–L. Price 500 som per pair.",
+        },
+    },
+    {
+        id: 80,
+        kind: "thermal",
+        photo: "/dem/thermal/v01.jpg",
+        hoverPhoto: "/dem/thermal/v02.jpg",
+        gallery: [
+            "/dem/thermal/v01.jpg",
+            "/dem/thermal/v02.jpg",
+            "/dem/thermal/v03.jpg",
+        ],
+        colors: ["black"],
+        sizes: ["3XS", "2XS", "XS", "S", "M", "L", "XL", "2XL", "3XL"],
+        price: { ky: "1500", ru: "1500", en: "1500" },
+        title: {
+            ky: "Кара термо кийим DEM, начёс менен",
+            ru: "Чёрное термобельё DEM с начёсом",
+            en: "Black DEM thermal underwear with fleece",
+        },
+        colorName: {
+            ky: "кара",
+            ru: "чёрное",
+            en: "black",
+        },
+        description: {
+            ky: "Тегерек моюндуу лонгслив жана денеге жабышкан термо шым. Ички жумшак начёс муздак аба ырайында машыгууда жылуулукту сактоого жардам берет. Комплектти спорттук форманын астынан кийүүгө ыңгайлуу. Өлчөмдөрү 3XS–3XL. Комплекттин баасы 1 500 сом.",
+            ru: "Лонгслив с круглым вырезом и облегающие термоштаны. Мягкий начёс с внутренней стороны помогает сохранять тепло во время тренировок в холодную погоду. Комплект удобно носить под спортивной формой. Размеры — 3XS, 2XS, XS, S, M, L, XL, 2XL, 3XL. Цена — 1 500 сом за комплект.",
+            en: "Long-sleeve top with a round neck and fitted thermal pants. Soft fleece on the inside helps keep warmth during training in cold weather. The set is easy to wear under a sports kit. Sizes 3XS, 2XS, XS, S, M, L, XL, 2XL, 3XL. Price 1,500 som per set.",
+        },
+    },
+    {
+        id: 81,
+        kind: "thermal",
+        photo: "/dem/thermal-white/v01.jpg",
+        hoverPhoto: "/dem/thermal-white/v02.jpg",
+        gallery: [
+            "/dem/thermal-white/v01.jpg",
+            "/dem/thermal-white/v02.jpg",
+            "/dem/thermal-white/v03.jpg",
+        ],
+        colors: ["white"],
+        sizes: ["3XS", "2XS", "XS", "S", "M", "L", "XL", "2XL", "3XL"],
+        price: { ky: "1500", ru: "1500", en: "1500" },
+        title: {
+            ky: "Ак термо кийим DEM, начёс менен",
+            ru: "Белое термобельё DEM с начёсом",
+            en: "White DEM thermal underwear with fleece",
+        },
+        colorName: {
+            ky: "ак",
+            ru: "белое",
+            en: "white",
+        },
+        description: {
+            ky: "Узун жеңдүү лонгслив жана эластик белдүү термо шым. Ички жумшак начёс жылуулукту сактоого жардам берет. Ак комплект ачык түстөгү форманын астынан машыгууга ылайык. Өлчөмдөрү 3XS–3XL. Комплекттин баасы 1 500 сом.",
+            ru: "Лонгслив с длинными рукавами и термоштаны с эластичным поясом. Мягкий внутренний начёс помогает сохранять тепло. Белый комплект подойдёт для тренировок под светлой формой. Размеры — 3XS, 2XS, XS, S, M, L, XL, 2XL, 3XL. Цена — 1 500 сом за комплект.",
+            en: "Long-sleeve top and thermal pants with an elastic waist. Soft fleece inside helps keep warmth. The white set is suited to training under a light-coloured kit. Sizes 3XS, 2XS, XS, S, M, L, XL, 2XL, 3XL. Price 1,500 som per set.",
         },
     },
 ];

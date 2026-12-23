@@ -33,7 +33,10 @@ const translations: any = {
         catBackpack: "Рюкзактар",
 
         subForma: "Форма",
+        subFootballForma: "Футбол формасы",
+        subGoalkeeper: "Дарбазачы",
         subClubForma: "Балдардын клубдук формалары",
+        subClubKitTheme: "Клубдук форма",
         subMiach: "Топтор",
         subObuv: "Бут кийимдер",
         subAccessories: "Аксессуарлар",
@@ -72,7 +75,10 @@ const translations: any = {
         catBackpack: "Рюкзаки",
 
         subForma: "Форма",
+        subFootballForma: "Футбольная форма",
+        subGoalkeeper: "Вратарская",
         subClubForma: "Детские клубные формы",
+        subClubKitTheme: "Клубная форма",
         subMiach: "Мяч",
         subObuv: "Обувь",
         subAccessories: "Аксессуары",
@@ -111,7 +117,10 @@ const translations: any = {
         catBackpack: "Backpacks",
 
         subForma: "Kit",
+        subFootballForma: "Football kit",
+        subGoalkeeper: "Goalkeeper",
         subClubForma: "Kids' Club Kits",
+        subClubKitTheme: "Club kit",
         subMiach: "Ball",
         subObuv: "Footwear",
         subAccessories: "Accessories",
@@ -161,7 +170,7 @@ const WholesalePage = () => {
 
     const subCategoriesMap: { [key: string]: { key: string, label: string }[] } = {
         "Футбол": [
-            { key: "Форма", label: t.subForma },
+            { key: "Форма", label: t.subFootballForma },
             { key: "Клубные формы", label: t.subClubForma },
             { key: "Мяч", label: t.subMiach },
             { key: "Обувь", label: t.subObuv },
@@ -214,7 +223,7 @@ const WholesalePage = () => {
         subCategory: "Обувь",
         photoSides: true,
         openModal: true,
-        hoverPhoto: shoe.photo,
+        hoverPhoto: shoe.hoverPhoto || shoe.photo,
     }));
 
     // Футбол аксессуарларына керектүү категорияларды кошуп формациялоо
@@ -263,11 +272,59 @@ const WholesalePage = () => {
         });
     };
 
-    const products = attachGalleryHover([...baseProducts, ...formattedShoes, ...currentFitnessData, ...formattedAccessories, ...currentExtraData]);
+    const extraFeaturedGym = currentExtraData.filter(
+        (p: any) => typeof p.group === "string" && p.group.startsWith("sportic-"),
+    );
+    const extraRest = currentExtraData.filter(
+        (p: any) => !(typeof p.group === "string" && p.group.startsWith("sportic-")),
+    );
+    const products = attachGalleryHover([
+        ...extraFeaturedGym,
+        ...baseProducts,
+        ...formattedShoes,
+        ...currentFitnessData,
+        ...formattedAccessories,
+        ...extraRest,
+    ]);
     const sectionProducts = products.filter(
         (p: any) => p.category === activeCategory && p.subCategory === activeSubCategory,
     );
-    const visibleProducts = collapseColorways(sectionProducts);
+    const isClubKits = activeCategory === "Футбол" && activeSubCategory === "Клубные формы";
+    const visibleProducts = isClubKits ? sectionProducts : collapseColorways(sectionProducts);
+    const isFootballForma = activeCategory === "Футбол" && activeSubCategory === "Форма";
+    const goalkeeperProducts = isFootballForma
+        ? visibleProducts.filter((p: any) => p.group === "goalkeeper")
+        : [];
+    const fieldKitProducts = isFootballForma
+        ? visibleProducts.filter((p: any) => p.group !== "goalkeeper")
+        : visibleProducts;
+
+    const renderProductGrid = (items: any[]) => (
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-px w-full">
+            {items.length > 0 ? (
+                items.map((item: any) => (
+                    <AdidasProductCard
+                        key={item.id}
+                        item={item}
+                        allItems={item.colorVariants || (isClubKits ? [item] : sectionProducts)}
+                        onAdd={addToCart}
+                        isAdded={(key) =>
+                            cart.some(
+                                (c: any) => `${c.id}-${c.selectedSize || "nosize"}` === key,
+                            )
+                        }
+                        lang={currentLang}
+                        copy={shopCopy[currentLang] || shopCopy.ru}
+                        line={item.subCategory}
+                    />
+                ))
+            ) : (
+                <div className="col-span-full py-12 text-center text-slate-500 font-semibold text-lg">
+                    {t.emptyCategory}
+                </div>
+            )}
+        </div>
+    );
 
     const handleCategoryClick = (cat: string) => {
         if (activeCategory === cat) {
@@ -363,7 +420,7 @@ const WholesalePage = () => {
                         <div className="flex items-center justify-between mb-6 border-b border-slate-200 pb-4">
                             <h3 className="text-2xl max-sm:text-base font-black text-slate-900 flex items-center gap-2 sm:gap-3">
                                 <span className="w-2.5 sm:w-3 h-6 sm:h-8 bg-cyan-500 rounded-full inline-block shadow-[0_0_10px_rgba(6,182,212,0.8)]"></span>
-                                <span>Галерея: <span className="text-blue-600">{activeSubCategory === "Гантели" ? "GYM / Гантели" : activeSubCategory === "ММА Перчатки" ? `${activeCategory} / Перчатки/ Шлем` : activeSubCategory === "Перчатки / Шлем" || activeSubCategory === "Дзюдо" ? "Бокс, ММА / Перчатки / Шлем" : `${activeCategory} / ${activeSubCategory}`}</span></span>
+                                <span>{currentLang === "ky" ? "Галерея" : currentLang === "en" ? "Gallery" : "Галерея"}: <span className="text-blue-600">{activeCategory === "Футбол" && activeSubCategory === "Форма" ? t.subFootballForma : activeSubCategory === "Гантели" ? "GYM / Гантели" : activeSubCategory === "ММА Перчатки" ? `${activeCategory} / Перчатки/ Шлем` : activeSubCategory === "Перчатки / Шлем" || activeSubCategory === "Дзюдо" ? "Бокс, ММА / Перчатки / Шлем" : `${activeCategory} / ${activeSubCategory}`}</span></span>
                             </h3>
                             <button
                                 onClick={() => setActiveSubCategory(null)}
@@ -377,30 +434,40 @@ const WholesalePage = () => {
                             <ClubKitPromo lang={currentLang as "ky" | "ru" | "en"} />
                         )}
 
-                        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-px w-full">
-                            {visibleProducts.length > 0 ? (
-                                visibleProducts.map((item: any) => (
-                                    <AdidasProductCard
-                                        key={item.id}
-                                        item={item}
-                                        allItems={item.colorVariants || sectionProducts}
-                                        onAdd={addToCart}
-                                        isAdded={(key) =>
-                                            cart.some(
-                                                (c: any) => `${c.id}-${c.selectedSize || "nosize"}` === key,
-                                            )
-                                        }
-                                        lang={currentLang}
-                                        copy={shopCopy[currentLang] || shopCopy.ru}
-                                        line={item.subCategory}
-                                    />
-                                ))
-                            ) : (
-                                <div className="col-span-full py-12 text-center text-slate-500 font-semibold text-lg">
-                                    {t.emptyCategory}
-                                </div>
-                            )}
-                        </div>
+                        {isFootballForma ? (
+                            <div className="space-y-10">
+                                {goalkeeperProducts.length > 0 && (
+                                    <div>
+                                        <h4 className="mb-4 text-xl font-black text-slate-900 sm:text-2xl">
+                                            {t.subGoalkeeper}
+                                        </h4>
+                                        {renderProductGrid(goalkeeperProducts)}
+                                    </div>
+                                )}
+                                {fieldKitProducts.length > 0 && (
+                                    <div>
+                                        <h4 className="mb-4 text-xl font-black text-slate-900 sm:text-2xl">
+                                            {t.subFootballForma}
+                                        </h4>
+                                        {renderProductGrid(fieldKitProducts)}
+                                    </div>
+                                )}
+                                {goalkeeperProducts.length === 0 && fieldKitProducts.length === 0 && (
+                                    <div className="py-12 text-center text-slate-500 font-semibold text-lg">
+                                        {t.emptyCategory}
+                                    </div>
+                                )}
+                            </div>
+                        ) : isClubKits ? (
+                            <div>
+                                <h4 className="mb-4 text-xl font-black text-slate-900 sm:text-2xl">
+                                    {t.subClubKitTheme}
+                                </h4>
+                                {renderProductGrid(visibleProducts)}
+                            </div>
+                        ) : (
+                            renderProductGrid(visibleProducts)
+                        )}
                     </div>
                 )}
             </div>

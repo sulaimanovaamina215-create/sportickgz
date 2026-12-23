@@ -327,11 +327,11 @@ const AboutAndTeam = () => {
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
                         {[
                             { person: founder, label: t.founderLabel, size: "founder" as const },
+                            { person: optomHead, label: t.optomHeadLabel, size: "manager" as const },
                             { person: manager, label: t.managerLabel, size: "manager" as const },
+                            { person: optomManager, label: t.optomLabel, size: "manager" as const },
                             { person: salesManager, label: t.salesLabel, size: "manager" as const },
                             { person: salesConsultant, label: t.consultantLabel, size: "manager" as const },
-                            { person: optomManager, label: t.optomLabel, size: "manager" as const },
-                            { person: optomHead, label: t.optomHeadLabel, size: "manager" as const },
                         ].map(({ person, label, size }) => (
                             <motion.div
                                 key={person.photo}
